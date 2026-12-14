@@ -1,3 +1,5 @@
+import {ordenarReferencias} from '../src/lib/ordemReferencias.mjs'
+
 // Consulta ao Sanity feita pelo servidor. Uma única consulta traz o conteúdo inteiro:
 // seções (na ordem definida arrastando no Studio, com blocos) e todas as referências.
 const API_VERSION = '2026-11-01';
@@ -38,8 +40,6 @@ const CONTENT_QUERY = `{
   "referencias": *[_type == "referencia"] { _id, texto }
 }`;
 
-const textoSimples = (texto) => texto.map((b) => (b.children ?? []).map((c) => c.text).join('')).join(' ');
-
 /**
  * Busca o conteúdo publicado direto na API do Sanity (não na CDN, que pode demorar a
  * refletir uma publicação). As referências saem em ordem alfabética (ABNT), ignorando
@@ -54,8 +54,5 @@ export async function buscarConteudo({projectId, dataset}) {
   if (!res.ok) throw new Error(`Sanity respondeu ${res.status}`);
   const {result} = await res.json();
 
-  const referencias = [...result.referencias].sort((a, b) =>
-    textoSimples(a.texto).localeCompare(textoSimples(b.texto), 'pt-BR', {sensitivity: 'base'}),
-  );
-  return {...result, referencias};
+  return {...result, referencias: ordenarReferencias(result.referencias)};
 }

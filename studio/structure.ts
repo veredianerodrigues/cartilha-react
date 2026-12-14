@@ -1,5 +1,6 @@
 import {orderableDocumentListDeskItem} from '@sanity/orderable-document-list'
 import type {StructureResolver} from 'sanity/structure'
+import {ListaReferencias} from './referencias/ListaReferencias'
 
 export const structure: StructureResolver = (S, context) =>
   S.list()
@@ -16,5 +17,13 @@ export const structure: StructureResolver = (S, context) =>
             .defaultOrdering([{field: 'orderRank', direction: 'asc'}]),
         ),
       S.divider(),
-      S.documentTypeListItem('referencia').title('Referências (obras)'),
+      // Lista própria, com o número de cada obra no site (ver ListaReferencias).
+      S.documentTypeListItem('referencia')
+        .title('Referências (obras)')
+        .child(
+          S.component(ListaReferencias)
+            .id('referencias')
+            .title('Referências (obras)')
+            .child((id) => S.document().documentId(id).schemaType('referencia')),
+        ),
     ])

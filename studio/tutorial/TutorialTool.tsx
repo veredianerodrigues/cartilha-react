@@ -490,12 +490,21 @@ const capitulos: Capitulo[] = [
 
         <H3>Cadastrar uma nova referência</H3>
         <OL>
-          <li>No menu <strong>Cartilha</strong>, abra <UI>Referências (obras)</UI> e clique em <UI>+</UI>.</li>
+          <li>No menu <strong>Cartilha</strong>, abra <UI>Referências (obras)</UI> e clique em <UI>+ Nova</UI>.</li>
           <li>
             Em <strong>Referência completa</strong>, cole o texto da referência. Aplique itálico ao título da obra ou do periódico, como nas
             demais referências, e transforme endereços eletrônicos em link.
           </li>
           <li>Clique em <UI>Publish</UI>. Não é necessário informar a posição: a obra entra na lista na ordem alfabética.</li>
+        </OL>
+
+        <H3>Editar uma referência pelo número</H3>
+        <OL>
+          <li>Abra <UI>Referências (obras)</UI>. Cada obra aparece com o texto completo e o mesmo número exibido no site.</li>
+          <li>Na busca, digite o número (por exemplo, 5) ou palavras da obra, como autor, título ou ano.</li>
+          <li>
+            Clique na obra, edite o texto e clique em <UI>Publish</UI>. Se a mudança alterar a ordem alfabética, o número também muda.
+          </li>
         </OL>
 
         <H3>Indicar uma citação no texto</H3>
@@ -587,7 +596,7 @@ const capitulos: Capitulo[] = [
 
         <H3>Referência (obra)</H3>
         <Exemplo
-          origem="Cartilha → Referências (obras) → +"
+          origem="Cartilha → Referências (obras) → + Nova"
           campos={[['Referência completa', 'SOBRENOME, Nome. Título da obra fictícia. Cidade: Editora, 2020.']]}
         />
         <P>
