@@ -17,10 +17,9 @@ export default function SectionView({ section }) {
       {slug === 'referencias' ? (
         <Referencias />
       ) : (
-        blocks.map((bloco, indice) => {
+        blocks.map((bloco) => {
           const Bloco = BLOCOS[bloco._type];
-          // O primeiro bloco, se for texto corrido, abre a página com o estilo abre-texto.
-          return <Bloco key={bloco._key} bloco={bloco} abre={indice === 0} />;
+          return <Bloco key={bloco._key} bloco={bloco} />;
         })
       )}
     </>

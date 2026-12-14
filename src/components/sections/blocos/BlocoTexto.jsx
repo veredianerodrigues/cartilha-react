@@ -3,7 +3,7 @@ import { VISUAIS_CAIXA as VISUAIS } from '../shared/caixas.js';
 
 // "Texto normal" é o texto corrido; as demais variantes são caixas (ver shared/caixas.js).
 
-export default function BlocoTexto({ bloco, abre = false }) {
+export default function BlocoTexto({ bloco }) {
   // Texto corrido: o título do bloco é um subtítulo da página.
   if (bloco.variante === 'normal') {
     return (
@@ -11,7 +11,7 @@ export default function BlocoTexto({ bloco, abre = false }) {
         {bloco.titulo && (
           <h2 className="font-titulo text-subtitulo text-azul-texto mt-8 mb-2 break-after-avoid">{bloco.titulo}</h2>
         )}
-        <PortableTextView value={bloco.conteudo} abre={abre} />
+        <PortableTextView value={bloco.conteudo} />
       </div>
     );
   }

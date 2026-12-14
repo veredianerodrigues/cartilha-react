@@ -57,13 +57,13 @@ export const imagemItem = defineType({
       name: 'legenda',
       title: 'Legenda',
       type: 'string',
-      description: 'Ex.: "Figura: Fluxo hormonal na puberdade."',
+      description: 'Título da figura, exibido acima da imagem. Ex.: "Figura: Fluxo hormonal na puberdade."',
     }),
     defineField({
       name: 'fonte',
       title: 'Fonte',
       type: 'string',
-      description: 'Ex.: "Banco de imagens Canva." ou "Produzida por IA a partir de BRASIL (2018)."',
+      description: 'Exibida abaixo da imagem. Ex.: "Banco de imagens Canva." ou "Produzida por IA a partir de BRASIL (2018)."',
     }),
   ],
   preview: {

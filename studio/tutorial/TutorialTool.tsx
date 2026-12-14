@@ -313,10 +313,6 @@ const capitulos: Capitulo[] = [
             ['Importante', 'Informações que não podem passar despercebidas.'],
           ]}
         />
-        <Nota titulo="Primeiro bloco da página">
-          Quando o primeiro bloco da seção é um texto, seu primeiro parágrafo é exibido em tamanho ligeiramente maior, como abertura da página.
-          Utilize esse recurso para a frase de abertura.
-        </Nota>
 
         <H3>Bloco de imagem</H3>
         <OL>
@@ -326,7 +322,7 @@ const capitulos: Capitulo[] = [
             Preencha o <strong>Texto alternativo</strong>: frase que descreve a imagem para pessoas que não podem vê-la. Se a imagem contiver
             texto, reproduza-o aqui. O Studio emite um aviso quando o campo fica vazio.
           </li>
-          <li>Preencha a <strong>Legenda</strong> (opcional), por exemplo “Figura: Fluxo hormonal na puberdade.”.</li>
+          <li>Preencha a <strong>Legenda</strong> (opcional), por exemplo “Figura: Fluxo hormonal na puberdade.”. É o título da figura, exibido acima da imagem.</li>
           <li>Preencha a <strong>Fonte</strong> (opcional), por exemplo “Banco de imagens Canva.”. Ela é exibida em itálico abaixo da imagem.</li>
           <li>Escolha o <strong>Tamanho</strong> e o <strong>Alinhamento</strong>.</li>
         </OL>

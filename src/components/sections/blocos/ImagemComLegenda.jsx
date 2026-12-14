@@ -83,8 +83,8 @@ function Ilustracao({ item, src, largura, altura, alturaMax, semCartao }) {
 
 const MOLDURAS = { retrato: Retrato, cena: Cena, ilustracao: Ilustracao };
 
-// Uma imagem com legenda ("Figura: …") e fonte, sempre abaixo da imagem. `tamanho` vem
-// do bloco de imagem; nas grades e no meio do texto fica vazio (altura padrão).
+// Uma imagem com a legenda ("Figura: …") acima, como título, e a fonte abaixo. `tamanho`
+// vem do bloco de imagem; nas grades e no meio do texto fica vazio (altura padrão).
 export default function ImagemComLegenda({ item, tamanho, className = '' }) {
   const Moldura = MOLDURAS[item.tipo];
   const { largura, altura } = dimensoes(item.imagem);
@@ -92,6 +92,9 @@ export default function ImagemComLegenda({ item, tamanho, className = '' }) {
 
   return (
     <figure className={`m-0 ${className}`}>
+      {item.legenda && (
+        <figcaption className="mb-2 font-texto text-legenda text-tinta-suave">{item.legenda}</figcaption>
+      )}
       <Moldura
         item={item}
         src={src}
@@ -100,12 +103,7 @@ export default function ImagemComLegenda({ item, tamanho, className = '' }) {
         alturaMax={alturaMaxima(item, tamanho)}
         semCartao={tamanho === 'pagina'}
       />
-      {(item.legenda || item.fonte) && (
-        <figcaption className="mt-2 space-y-1 font-texto text-tinta-suave">
-          {item.legenda && <p className="m-0 text-legenda">{item.legenda}</p>}
-          {item.fonte && <p className="m-0 text-fonte-imagem italic">{item.fonte}</p>}
-        </figcaption>
-      )}
+      {item.fonte && <p className="m-0 mt-2 font-texto text-fonte-imagem italic text-tinta-suave">{item.fonte}</p>}
     </figure>
   );
 }

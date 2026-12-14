@@ -153,7 +153,7 @@ function Cartao({ item, numero, indice, tamanhoDesenho }) {
       <div className={`relative min-w-0 flex-1 flex gap-x-4 gap-y-3 ${layout.corpo}`}>
         <div className="flex-[1_1_170px] min-w-0">
           <p
-            className={`font-titulo text-subtitulo font-bold mb-1.5 ${numero ? 'mt-1' : ''} ${
+            className={`font-titulo text-titulo-caixa mb-1.5 ${numero ? 'mt-1' : ''} ${
               item.destaque ? 'text-sobre-destaque' : 'text-tinta-forte'
             }`}
           >
@@ -192,11 +192,7 @@ export default function BlocoPassos({ bloco }) {
   return (
     <section className="clear-both text-tinta">
       {bloco.titulo && (
-        <h2
-          className={`font-titulo text-azul-texto ${
-            grade ? 'text-titulo-caixa mt-6 mb-3' : 'text-subtitulo mt-8 mb-3'
-          }`}
-        >
+        <h2 className="font-titulo text-subtitulo text-azul-texto mt-8 mb-3">
           {bloco.titulo}
         </h2>
       )}

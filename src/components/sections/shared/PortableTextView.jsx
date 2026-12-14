@@ -40,23 +40,22 @@ function Citacao({ value }) {
   );
 }
 
-// Estilo `corpo` do Design System (Work Sans 15/24). `abre` deixa o primeiro parágrafo
-// no estilo `abre-texto` (17/27) — usado no primeiro bloco de texto da página.
+// Estilo `corpo` do Design System (Work Sans 15/24), igual em todos os parágrafos.
 const components = {
   block: {
     normal: ({ children }) => <p className="mb-4 last:mb-0">{children}</p>,
     centro: ({ children }) => <p className="mb-4 last:mb-0 text-center">{children}</p>,
     direita: ({ children }) => <p className="mb-4 last:mb-0 text-right">{children}</p>,
-    justificado: ({ children }) => <p className="mb-4 last:mb-0 text-justify hyphens-auto">{children}</p>,
+    justificado: ({ children }) => <p className="mb-4 last:mb-0 text-justify hyphens-none">{children}</p>,
     // Subtítulos dentro do texto: degraus abaixo do título do bloco (text-subtitulo, h2).
     h3: ({ children }) => (
-      <h3 className="font-titulo text-subtitulo text-azul-texto mt-8 mb-2 first:mt-0 break-after-avoid">{children}</h3>
+      <h3 className="font-titulo text-titulo-caixa text-azul-texto mt-8 mb-2 first:mt-0 break-after-avoid">{children}</h3>
     ),
     h4: ({ children }) => (
-      <h4 className="font-titulo text-titulo-caixa text-azul-texto mt-6 mb-2 first:mt-0 break-after-avoid">{children}</h4>
+      <h4 className="font-titulo text-corpo font-semibold text-azul-texto mt-6 mb-2 first:mt-0 break-after-avoid">{children}</h4>
     ),
     blockquote: ({ children }) => (
-      <blockquote className="my-6 border-l-[3px] border-azul-marca pl-5 font-texto text-abre-texto italic text-azul-texto break-inside-avoid">
+      <blockquote className="my-6 border-l-[3px] border-azul-marca pl-5 font-texto text-corpo italic text-azul-texto break-inside-avoid">
         {children}
       </blockquote>
     ),
@@ -101,10 +100,9 @@ export function temConteudo(value) {
   );
 }
 
-export default function PortableTextView({ value, abre = false, className = '' }) {
-  const abreClasse = abre ? '[&>p:first-child]:text-abre-texto [&>p:first-child]:mb-6' : '';
+export default function PortableTextView({ value, className = '' }) {
   return (
-    <div className={`font-texto text-corpo text-left ${abreClasse} ${className}`}>
+    <div className={`font-texto text-corpo text-left ${className}`}>
       <PortableText value={value} components={components} />
     </div>
   );

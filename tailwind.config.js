@@ -44,10 +44,11 @@ export default {
       fontSize: {
         capa: ['64px', { lineHeight: '60px', letterSpacing: '0.5px' }],
         abertura: ['48px', { lineHeight: '48px', letterSpacing: '0.5px' }],
+        // Hierarquia do conteúdo: título da página 30 > título de bloco 21 > título de
+        // caixa, de passo e subtítulo no texto 18 > corpo 15 > legenda 12 > fonte 11.
         'titulo-pagina': ['30px', { lineHeight: '38px', letterSpacing: '-0.3px', fontWeight: '600' }],
         subtitulo: ['21px', { lineHeight: '28px', fontWeight: '600' }],
-        'titulo-caixa': ['16px', { lineHeight: '22px', fontWeight: '700' }],
-        'abre-texto': ['17px', { lineHeight: '27px' }],
+        'titulo-caixa': ['18px', { lineHeight: '25px', fontWeight: '600' }],
         corpo: ['15px', { lineHeight: '24px' }],
         legenda: ['12px', { lineHeight: '17px', fontWeight: '500' }],
         'fonte-imagem': ['11px', { lineHeight: '15px' }],
