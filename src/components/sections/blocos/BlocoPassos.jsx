@@ -115,12 +115,12 @@ const LAYOUTS = {
     desenho: 'block w-full h-auto max-h-[calc(var(--altura-referencia)*0.6)] object-contain rounded-2xl',
   },
   destaque: {
-    item: 'flex-wrap !px-9 !py-8',
+    item: 'flex-wrap !px-9 sm:!px-12 !pt-10 !pb-6',
     corpo: '',
     caixaDesenho: 'relative basis-full',
     embaixo: true,
     larguraArquivo: 1400,
-    desenho: 'block w-auto max-w-full h-auto max-h-[calc(var(--altura-referencia)*0.5)] mx-auto object-contain rounded-2xl',
+    desenho: 'block w-auto max-w-full h-auto max-h-[calc(var(--altura-referencia)*0.4)] mx-auto object-contain rounded-2xl',
   },
 };
 
@@ -159,7 +159,8 @@ function Cartao({ item, numero, indice, tamanhoDesenho }) {
           >
             {item.titulo}
           </p>
-          {temConteudo(item.texto) && <PortableTextView value={item.texto} />}
+          {/* No cartão, a linha separadora fica mais junto do texto que na página. */}
+          {temConteudo(item.texto) && <PortableTextView value={item.texto} className="[&_hr]:my-4" />}
         </div>
         {item.imagem && !layout.embaixo && desenho}
       </div>
