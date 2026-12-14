@@ -92,9 +92,9 @@ const LAYOUTS = {
   pequeno: {
     item: '',
     corpo: 'flex-wrap items-center',
-    // mx-auto: centraliza o desenho quando ele desce para baixo do texto (celular).
-    caixaDesenho: 'shrink-0 mx-auto',
-    desenho: 'block w-auto h-auto max-w-[130px] max-h-[110px] rounded-2xl',
+    // No celular o desenho fica numa linha própria, centralizado embaixo do texto.
+    caixaDesenho: 'basis-full sm:basis-auto shrink-0',
+    desenho: 'block w-auto h-auto mx-auto max-w-[130px] max-h-[110px] rounded-2xl',
   },
   grande: {
     item: '',
@@ -160,8 +160,11 @@ function Cartao({ item, numero, indice, tamanhoDesenho }) {
           >
             {item.titulo}
           </p>
-          {/* No cartão, a linha separadora fica mais junto do texto que na página. */}
-          {temConteudo(item.texto) && <PortableTextView value={item.texto} className="[&_hr]:my-4" />}
+          {/* No cartão, a linha separadora fica mais junto do texto que na página. No celular
+              o texto justificado vai para a esquerda: a coluna estreita abriria buracos. */}
+          {temConteudo(item.texto) && (
+            <PortableTextView value={item.texto} className="[&_hr]:my-4 max-sm:[&_.text-justify]:text-left" />
+          )}
         </div>
         {item.imagem && !layout.embaixo && desenho}
       </div>
