@@ -92,7 +92,8 @@ const LAYOUTS = {
   pequeno: {
     item: '',
     corpo: 'flex-wrap items-center',
-    caixaDesenho: 'shrink-0',
+    // mx-auto: centraliza o desenho quando ele desce para baixo do texto (celular).
+    caixaDesenho: 'shrink-0 mx-auto',
     desenho: 'block w-auto h-auto max-w-[130px] max-h-[110px] rounded-2xl',
   },
   grande: {
