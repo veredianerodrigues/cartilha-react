@@ -18,11 +18,12 @@ const ALINHAMENTOS = {
 };
 
 // Esquerda/direita com tamanho média ou pequena: a imagem flutua e o texto dos blocos
-// seguintes corre ao lado. No celular continua em coluna única. O bloco seguinte perde a
-// margem de cima para o texto começar alinhado ao topo da imagem.
+// seguintes corre ao lado. No celular continua em coluna única. A imagem e o bloco
+// ao lado têm a mesma margem de cima, então começam alinhados. Logo abaixo do título da
+// página a imagem perde a dela: a de um flutuante se somaria à margem do título.
 const FLUTUANTE = {
-  esquerda: 'sm:float-left sm:mr-8 sm:mb-3 [&+*]:!mt-0',
-  direita: 'sm:float-right sm:ml-8 sm:mb-3 [&+*]:!mt-0',
+  esquerda: 'sm:float-left sm:mr-8 sm:mb-3 [h1+&]:!mt-0',
+  direita: 'sm:float-right sm:ml-8 sm:mb-3 [h1+&]:!mt-0',
 };
 // Em fração da folha: assim o texto ao lado nunca fica espremido.
 const LARGURA_FLUTUANTE = {
