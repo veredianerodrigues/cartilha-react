@@ -13,3 +13,5 @@ server/uploads/*
 arquivos-dev
 .claude
 docs/migracao-sanity.md
+docs/revisao-textos-abnt.md
+docs/nota-apresentacao.ts
