@@ -23,6 +23,17 @@ export const TIPOS_IMAGEM = [
   {title: 'Cena (grupo, objetos, lugar)', value: 'cena'},
 ]
 
+// Obras em que a figura ou o quadro se baseia. O site mostra só o texto do campo Fonte; a
+// ligação serve para saber onde cada obra é usada e impede excluir uma obra em uso.
+const campoObras = defineField({
+  name: 'obras',
+  title: 'Obras citadas na fonte',
+  type: 'array',
+  of: [defineArrayMember({type: 'reference', to: [{type: 'referencia'}]})],
+  description: 'Escolha no cadastro as obras escritas em Fonte. Não aparece no site: o texto da fonte continua sendo digitado no campo acima.',
+  validation: (rule) => rule.unique(),
+})
+
 /** Uma imagem com legenda e fonte. Usada em blocoImagem e dentro da grade. */
 export const imagemItem = defineType({
   name: 'imagemItem',
@@ -65,6 +76,7 @@ export const imagemItem = defineType({
       type: 'string',
       description: 'Exibida abaixo da imagem. Ex.: "Banco de imagens Canva." ou "Produzida por IA a partir de BRASIL (2018)."',
     }),
+    campoObras,
   ],
   preview: {
     select: {title: 'legenda', subtitle: 'fonte', media: 'imagem'},
@@ -102,6 +114,7 @@ export const blocoTexto = defineType({
       type: 'string',
       description: 'Aparece em letra pequena abaixo da caixa. Ex.: "Fonte: Ministério da Saúde (2022)."',
     }),
+    campoObras,
   ],
   preview: {
     select: {titulo: 'titulo', variante: 'variante', conteudo: 'conteudo'},
@@ -280,6 +293,7 @@ export const blocoPassos = defineType({
       description: 'Fecho do passo a passo, ex.: "A fecundação geralmente acontece na tuba uterina…".',
     }),
     defineField({name: 'fonte', title: 'Fonte', type: 'string'}),
+    campoObras,
   ],
   preview: {
     select: {titulo: 'titulo', passos: 'passos', estilo: 'estilo'},

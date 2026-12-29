@@ -492,6 +492,10 @@ const capitulos: Capitulo[] = [
         <OL>
           <li>No menu <strong>Cartilha</strong>, abra <UI>Referências (obras)</UI> e clique em <UI>+ Nova</UI>.</li>
           <li>
+            Em <strong>Citação curta</strong>, escreva autor e ano como na fonte das figuras (por exemplo, SBP, 2023b). Ela identifica a obra no
+            Studio e não aparece no site.
+          </li>
+          <li>
             Em <strong>Referência completa</strong>, cole o texto da referência. Aplique itálico ao título da obra ou do periódico, como nas
             demais referências, e transforme endereços eletrônicos em link.
           </li>
@@ -506,6 +510,22 @@ const capitulos: Capitulo[] = [
             Clique na obra, edite o texto e clique em <UI>Publish</UI>. Se a mudança alterar a ordem alfabética, o número também muda.
           </li>
         </OL>
+
+        <P>
+          Ao editar, o Studio avisa quando a obra parece já estar cadastrada, quando um endereço está sem link e quando falta a data de acesso.
+          Os avisos não impedem a publicação.
+        </P>
+
+        <H3>Ligar as obras à fonte de uma figura ou quadro</H3>
+        <OL>
+          <li>No campo <strong>Fonte</strong>, digite o texto que aparece no site.</li>
+          <li>Em <strong>Obras citadas na fonte</strong>, logo abaixo, adicione as obras escritas nesse texto. Busque pela citação curta.</li>
+          <li>Publique. O site não muda; a lista de referências passa a mostrar a seção em “Usada em”.</li>
+        </OL>
+        <P>
+          Em <UI>Referências (obras)</UI>, marque <UI>Só as não usadas</UI> para ver as obras sem ligação com nenhuma seção. O Studio não deixa
+          excluir uma obra em uso: antes, retire-a das seções indicadas.
+        </P>
 
         <H3>Indicar uma citação no texto</H3>
         <OL>
@@ -597,7 +617,7 @@ const capitulos: Capitulo[] = [
         <H3>Referência (obra)</H3>
         <Exemplo
           origem="Cartilha → Referências (obras) → + Nova"
-          campos={[['Referência completa', 'SOBRENOME, Nome. Título da obra fictícia. Cidade: Editora, 2020.']]}
+          campos={[['Citação curta', 'Sobrenome, 2020'], ['Referência completa', 'SOBRENOME, Nome. Título da obra fictícia. Cidade: Editora, 2020.']]}
         />
         <P>
           Em seguida, no bloco de texto, insira a citação pelo menu <UI>Insert</UI> → <UI>Citação (nº sobrescrito)</UI> e selecione a obra
